@@ -1,0 +1,21 @@
+{
+  "model_id": "FreedomIntelligence/HuatuoGPT-Vision-2-27B",
+  "revision": "62cd157ac55bb53db4d96f47f3b41ee57b2e561f",
+  "precision": "bitsandbytes NF4 4-bit, double quantization, BF16 compute",
+  "scope": "Frozen zero-shot examination-level CIN2+ classification; descriptive reference, not a matched training comparison or clinical upper bound",
+  "enable_thinking": false,
+  "min_pixels": 50176,
+  "max_pixels": 200704,
+  "views": "All available cached images per examination, ordered native/acetic/iodine then image_id",
+  "score": "Mean of two binary option-normalized next-token probabilities with reversed option labels; not calibrated clinical probability",
+  "bootstrap_repeats": 5000,
+  "bootstrap_seed": 20261126,
+  "threshold": 0.5,
+  "prompt": "These are colposcopy images from one examination. Assess the examination for histopathology-defined cervical intraepithelial neoplasia grade 2 or worse (CIN2+). Below CIN2 includes benign findings and CIN1; CIN2+ includes CIN2, CIN3, and invasive cervical cancer. Use only the supplied images. Select the more likely category. {options} Reply with exactly one letter, A or B.",
+  "options": [
+    "A: below CIN2. B: CIN2+.",
+    "A: CIN2+. B: below CIN2."
+  ],
+  "positive_letters": ["B", "A"],
+  "output_policy": "Individual predictions and images remain on server; only aggregate results exported"
+}

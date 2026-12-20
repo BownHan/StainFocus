@@ -1,0 +1,12 @@
+{
+  "name": "attention_v036",
+  "methods": [
+    "joint",
+    "equal"
+  ],
+  "strength": 1,
+  "design": "Freeze all 30 without-attention encoders. Match the four heatmap-selected local regions per stain, combine matching, predicted extent and deep features. Equal-weight control uses uniform weights on the same 16 pairs. Ridge penalty 10. Unpaired base scores are unchanged. Thresholds use the validation sensitivity rule.",
+  "development": "Selected one common strength using validation diagnostics across both tasks. Labels recur in other folds and this ensemble development is exploratory. No external confirmation. Color and patch-only variants remain validation diagnostics.",
+  "primary": "Paired AUROC difference versus the corresponding no-attention network, on all examinations and paired-only retraining. Compare against equal weighting and the static MMTC image adaptation. Report all results.",
+  "bootstrap": "5000 content-linked group resamples, same seeds and metric code as attention_v034."
+}

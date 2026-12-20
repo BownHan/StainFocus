@@ -1,0 +1,30 @@
+{
+  "name": "swin_baseline_v033",
+  "classification": [
+    "swin_t"
+  ],
+  "segmentation": [],
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "fits": 15,
+  "epochs": 45,
+  "patience": 8,
+  "ema_decay": 0.99,
+  "shared_recipe": "review_matched_v1: same content-group split, synchronized transforms, cosine45 floor0.1, validation checkpoint criterion, sqrt training class weight, classification AdamW WD0.01, segmentation WD0.001, final BCE+0.5Dice+0.5IoU, mask threshold0.5",
+  "architecture_specific": "torchvision Swin-T ImageNet1K V1; patch size4, window size7, embedding dimension96, depths[2,2,6,2], heads[3,6,12,24], native LayerNorm and stochastic depth0.2. Replace head with one logit. Encoder LR3e-5, head LR3e-4, WD0.01. Identical224x224 input and examination mean probabilities.",
+  "excluded": "Only Swin-T is fitted; all completed experiments remain unchanged.",
+  "no_search": "one fixed recipe, identical 45epoch max and checkpoint budget; no model or outer score selection",
+  "outer": "All 15 fits frozen before outer evaluation.",
+  "limitations": "Reused development cohort; content grouping addresses available links and duplicate images.",
+  "purpose": "User-requested modern hierarchical Transformer comparison under the same fixed training protocol."
+}

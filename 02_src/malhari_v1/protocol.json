@@ -1,0 +1,44 @@
+{
+  "dataset": "Malhari Dataset V1 colposcopic",
+  "endpoint": "CIN1 vs CIN2/CIN3",
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "split_seed": 20261127,
+  "train_models": [
+    "resnet18",
+    "resnet50",
+    "densenet121"
+  ],
+  "external_models": [
+    "resnet18",
+    "resnet50",
+    "densenet121",
+    "kim2022_roi_channel_r50_adapt",
+    "proposed"
+  ],
+  "epochs": 45,
+  "patience": 8,
+  "ema_decay": 0.99,
+  "weight_decay": 0.01,
+  "unknown_phase_policy": "All phases unavailable: disable cross-stain attention using native fallback; do not infer phase from image order",
+  "external_aggregation": "For each seed, average probabilities from all five Private fold checkpoints; report each seed and mean/SD; no target-domain selection",
+  "cross_validation": "Stratified on CIN grade at case level; fold k test, (k+1)%5 validation, remaining three train",
+  "bootstrap": 5000,
+  "excluded_tasks": [
+    "segmentation",
+    "ROI supervision ablation",
+    "cross-stain ablation",
+    "untrained local heatmap experiment"
+  ],
+  "amp_initial_scale": 1024
+}

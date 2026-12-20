@@ -1,0 +1,34 @@
+{
+  "name": "attention_v038",
+  "tasks": [
+    "classification"
+  ],
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "epochs": 45,
+  "patience": 8,
+  "variants": [
+    "all_regional",
+    "all_uniform",
+    "pair_regional",
+    "pair_uniform"
+  ],
+  "primary": "Raw pooled AUROC, regional minus uniform (independent retraining), 580 exams. Secondary: same contrast and MMTC-Net static image comparison, paired-only retraining on 415. Also retain no-cross and original. No changes to historical weights or scores.",
+  "controls": "Same images, splits, initial encoder and local networks, first batch, loss, optimizer, threshold, EMA and trainable readout. Equal weighting disables matching logits including the learned 64-dimensional metric. No change in unpaired forward formula. All 60 fits frozen before outer inference.",
+  "bootstrap": {
+    "draws": 5000,
+    "seed": 20261214,
+    "unit": "content-linked group"
+  },
+  "limits": "Development study. All signs and all seeds retained. No selection by outer score."
+}

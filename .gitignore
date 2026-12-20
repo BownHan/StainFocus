@@ -1,0 +1,13 @@
+*
+!/.gitignore
+!/README.md
+!/environment.yml
+!/test_models.py
+!/02_src/
+!/02_src/*/
+!/02_src/*/*.py
+!/02_src/*/protocol.json
+!/02_src/foundation_reference_v1/model_files.json
+!/word_revision_v031/
+!/word_revision_v031/*.py
+!/word_revision_v031/protocol.json

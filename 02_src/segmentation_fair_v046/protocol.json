@@ -1,0 +1,26 @@
+{
+  "name": "segmentation_fair_v046",
+  "purpose": "Train and compare the ResNet34-U-Net baseline and multi-scale cross-stain StainFocus-Seg under matched conditions.",
+  "folds": [0, 1, 2, 3, 4],
+  "seeds": [2026, 2027, 2028],
+  "split": "three training folds, the next fold for validation, and the remaining fold held out for testing",
+  "training": {
+    "maximum_epochs": 45,
+    "early_stopping_patience": 8,
+    "optimizer": "AdamW",
+    "encoder_learning_rate": 0.00003,
+    "decoder_and_attention_learning_rate": 0.0003,
+    "weight_decay": 0.001,
+    "schedule": "cosine with a 0.1 minimum multiplier",
+    "ema_decay": 0.99,
+    "loss": "BCE plus 0.5 soft Dice loss plus 0.5 soft IoU loss",
+    "batch_size": 8,
+    "augmentation": "same stronger-geometry training dataset and fixed random seed per fold, seed, and epoch"
+  },
+  "inference": {
+    "test_time_views": ["identity", "horizontal flip", "vertical flip", "horizontal and vertical flips"],
+    "probability_cutoff": 0.5,
+    "dino": false
+  },
+  "primary_comparison": "paired per-image Dice and IoU, with 5,000 examination-group bootstrap replicates"
+}

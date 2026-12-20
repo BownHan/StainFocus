@@ -1,0 +1,40 @@
+{
+  "name": "attention_v034",
+  "tasks": [
+    "classification"
+  ],
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "epochs": 45,
+  "patience": 8,
+  "variants": [
+    "all_guided",
+    "pair_mmtc",
+    "pair_original",
+    "pair_guided",
+    "pair_without_cross",
+    "all_cosine"
+  ],
+  "primary": "AUROC of all_guided minus retrained without_cross on 580 examinations. Report original and cosine-only comparisons independently.",
+  "paired": "415 examinations with both stains, no native views in any split. Primary system comparison: pair_original minus pair_mmtc. Secondary: pair_guided minus pair_mmtc and pair_without_cross. Different training supervision and local resolution, no claim of isolated AFM superiority.",
+  "controls": "Same partition, seeds, low-resolution inputs, augmented views, optimizer, EMA, validation checkpoint and threshold rules. No outer score for candidate selection. No pooling over models or random seeds before scoring.",
+  "mmtc": "Yan et al. DOI 10.1007/s10278-026-02004-z. Static image-only adaptation, Eq 1, 5-8. T=1 residual identity, omit clinical branch. Two independent ResNet18 encoders, 256-dimensional projections, 8 heads, 512 FFN, 128 head hidden (unspecified, fixed here). Match Private training instead of paper-specific 10 frozen epochs and 50 epochs, Adam and four training folds.",
+  "attention": "Fixed cosine scale 8; guided also uses log(0.05+0.95*sigmoid(heatmap)) on companion keys. Learned gamma and projection initializations unchanged. No additional loss.",
+  "bootstrap": {
+    "draws": 5000,
+    "seed": 20261214,
+    "unit": "content-linked group",
+    "ci": "percentile paired, conditional on fitted predictions"
+  },
+  "limits": "Exploratory analysis on existing development cohort. All contrasts exported regardless of sign."
+}

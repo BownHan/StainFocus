@@ -1,0 +1,21 @@
+{
+  "name": "review_matched_v1",
+  "purpose": "Separate architecture-package effect from training recipe in a fixed, matched comparison",
+  "tasks": ["classification", "segmentation"],
+  "variants": ["core", "full"],
+  "folds": [0, 1, 2, 3, 4],
+  "seeds": [2026, 2027, 2028],
+  "fits": 60,
+  "epochs": 45,
+  "patience": 8,
+  "schedule": "cosine, minimum factor 0.1, same 45-epoch horizon on all folds",
+  "classification": {"backbone": "ResNet18", "global_size": 224, "patch_source_size": 384, "top_k": 4, "class_weight": "sqrt(training negative/positive)", "loss": "weighted probability BCE; full adds ROI heatmap BCE with coefficient 0.1", "weight_decay": 0.01, "freeze_batchnorm": "core and local encoder"},
+  "segmentation": {"backbone": "ResNet34-U-Net", "size": 224, "threshold": 0.5, "loss": "same final-output BCE + 0.5 soft Dice + 0.5 soft IoU for both arms; no base-output auxiliary loss", "weight_decay": 0.001, "freeze_batchnorm": "pretrained encoder only"},
+  "ema_decay": 0.99,
+  "optimizer": "AdamW; backbone 3e-5; heads and extension 3e-4; local classifier encoder 3e-5",
+  "selection": "earliest best inner AUROC or Dice checkpoint; no recipe or candidate selection",
+  "split": "unchanged content-group folds; outer fold f, validation (f+1)%5, other three train",
+  "matching": "same ImageNet core initialization, synchronized data pipeline, first-batch digest checked within task/fold/seed",
+  "outer": "all 60 fits frozen and audited before any test forward; every result reported",
+  "limits": "reused development cohort; conditional confidence intervals are exploratory; classifier package includes auxiliary ROI supervision, not architecture-only supervision-matched evidence; no promise of improvement or clinical readiness"
+}
